@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 3._
+_Last updated: Phase 4._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -25,11 +25,25 @@ _Last updated: Phase 3._
   mobile / GSTIN / code, filters, sorting, pagination, activation; web list, form, details with
   contacts and addresses. Customer quotation history is added with the quotation module (Phase 5).
 
+- **Phase 4 — Machine catalogue**: Flyway V3 (tax_rates, machine_categories, specification_fields,
+  machines, machine_specifications, machine_images, machine_documents, accessories,
+  machine_accessories). Configurable GST rates (seeded 5/12/18/28%, nil, exempt); categories with
+  sample seeds (knitting, weaving, embroidery with example fields; spinning, winding, dyeing,
+  printing, processing, other); dynamic specification engine (text, number, decimal, dropdown,
+  yes/no, long text; required, default, unit, order, show-in-PDF; values validated and normalised
+  on the server; fields in use are deactivated instead of deleted and their type is locked);
+  machines with auto codes, BigDecimal prices, inclusive/exclusive pricing, GST treatment, HSN,
+  warranty, default terms, multiple images (primary, reorder), PDF brochures/documents,
+  compatible accessories, duplicate, activate/deactivate, delete only when never quoted;
+  accessories with images. Web: categories + field builder, catalogue list/filters, machine
+  form with dynamic specification inputs, machine details with image/document management,
+  accessories, GST rates in settings.
+
 ## In progress
-- Phase 4 — Machine catalogue.
+- Phase 5 — Quotation builder and GST pricing engine.
 
 ## Pending
-- Phases 5–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phases 6–10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -39,9 +53,9 @@ _Last updated: Phase 3._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 31 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 5 tests |
+| Backend | ✅ `mvnw verify` | ✅ 38 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 7 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 4: categories, dynamic specification fields, machines, images, documents, accessories, tax rates.
+Phase 5: pricing engine, quotation drafts, builder UI, customer quotation history.

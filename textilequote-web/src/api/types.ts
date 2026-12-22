@@ -196,3 +196,145 @@ export interface Customer extends CustomerSummary {
   updatedAt: string
   version: number
 }
+
+// --- Machine catalogue (Phase 4) ---------------------------------------------------------------
+
+export type GstClassification = 'TAXABLE' | 'EXEMPT' | 'NIL_RATED' | 'NON_GST' | 'ZERO_RATED'
+export const GST_CLASSIFICATIONS: { value: GstClassification; label: string }[] = [
+  { value: 'TAXABLE', label: 'Taxable' },
+  { value: 'EXEMPT', label: 'Exempt' },
+  { value: 'NIL_RATED', label: 'Nil rated' },
+  { value: 'NON_GST', label: 'Non-GST' },
+  { value: 'ZERO_RATED', label: 'Zero rated (export)' },
+]
+export type PricingType = 'TAX_EXCLUSIVE' | 'TAX_INCLUSIVE'
+
+export interface TaxRate {
+  id: number
+  name: string
+  rate: string
+  classification: GstClassification
+  description?: string
+  active: boolean
+}
+
+export interface MachineCategory {
+  id: number
+  code: string
+  name: string
+  description?: string
+  displayOrder: number
+  status: RecordStatus
+  version: number
+}
+
+export type SpecFieldType = 'TEXT' | 'NUMBER' | 'DECIMAL' | 'DROPDOWN' | 'BOOLEAN' | 'TEXTAREA'
+export const SPEC_FIELD_TYPES: { value: SpecFieldType; label: string }[] = [
+  { value: 'TEXT', label: 'Text' },
+  { value: 'NUMBER', label: 'Whole number' },
+  { value: 'DECIMAL', label: 'Decimal number' },
+  { value: 'DROPDOWN', label: 'Dropdown' },
+  { value: 'BOOLEAN', label: 'Yes / No' },
+  { value: 'TEXTAREA', label: 'Long text' },
+]
+
+export interface SpecificationField {
+  id: number
+  categoryId: number
+  fieldKey: string
+  label: string
+  fieldType: SpecFieldType
+  unit?: string
+  required: boolean
+  defaultValue?: string
+  options: string[]
+  displayOrder: number
+  showInPdf: boolean
+  active: boolean
+}
+
+export interface SpecValue {
+  fieldId: number
+  fieldKey: string
+  label: string
+  fieldType: SpecFieldType
+  unit?: string
+  value: string
+  displayValue: string
+  showInPdf: boolean
+  displayOrder: number
+  active: boolean
+}
+
+export interface MachineImage {
+  id: number
+  fileId: number
+  caption?: string
+  primary: boolean
+  displayOrder: number
+  url?: string
+}
+
+export type MachineDocumentType = 'BROCHURE' | 'SPECIFICATION_SHEET' | 'MANUAL' | 'OTHER'
+export interface MachineDocument {
+  id: number
+  fileId: number
+  documentType: MachineDocumentType
+  title: string
+  originalName?: string
+  sizeBytes: number
+  url?: string
+}
+
+export interface MachineSummary {
+  id: number
+  machineCode: string
+  name: string
+  category: { id: number; name: string }
+  brand?: string
+  modelNumber?: string
+  standardPrice: string
+  currency: string
+  pricingType: PricingType
+  gstRate: string
+  status: RecordStatus
+  primaryImageUrl?: string
+  updatedAt: string
+}
+
+export interface Machine extends Omit<MachineSummary, 'primaryImageUrl'> {
+  manufacturer?: string
+  description?: string
+  hsnCode?: string
+  gstClassification: GstClassification
+  unit: string
+  warrantyPeriod?: number
+  warrantyUnit?: 'MONTHS' | 'YEARS'
+  defaultPaymentTerms?: string
+  defaultDeliveryTerms?: string
+  specifications: SpecValue[]
+  images: MachineImage[]
+  documents: MachineDocument[]
+  accessories: { id: number; accessoryCode: string; name: string; standardPrice: string; status: RecordStatus }[]
+  createdAt: string
+  version: number
+}
+
+export interface Accessory {
+  id: number
+  accessoryCode: string
+  name: string
+  description?: string
+  imageFileId?: number
+  imageUrl?: string
+  standardPrice: string
+  currency: string
+  pricingType: PricingType
+  unit: string
+  hsnCode?: string
+  gstClassification: GstClassification
+  gstRate: string
+  status: RecordStatus
+  updatedAt: string
+  version: number
+}

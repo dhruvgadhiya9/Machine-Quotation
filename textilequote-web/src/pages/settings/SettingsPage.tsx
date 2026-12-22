@@ -1,3 +1,4 @@
+import { TaxRatesPanel } from '../catalogue/AccessoriesPage'
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { App, Button, Card, Col, Divider, Form, Image, Input, InputNumber, Row, Select, Space, Switch, Tabs, Upload } from 'antd'
@@ -21,6 +22,7 @@ export function SettingsPage() {
         items={[
           { key: 'company', label: 'Company profile', children: <CompanyProfileTab /> },
           { key: 'quotation', label: 'Quotation settings', children: <QuotationSettingsTab /> },
+          { key: 'tax', label: 'GST rates', children: <TaxRatesPanel /> },
         ]}
       />
     </>
