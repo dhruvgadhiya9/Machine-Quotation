@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 5._
+_Last updated: Phase 6._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -55,11 +55,21 @@ _Last updated: Phase 5._
   review) with live backend totals; quotation list with filters; quotation details with versions
   and history; customer quotation history.
 
+- **Phase 6 — Workflow**: submit for approval (optional chosen approver, email notification after
+  commit), withdraw, approve / reject with reason (nobody approves their own quotation; rejected
+  quotations return to draft), issue rules (approval setting, approver may issue directly, creator
+  may issue once approved), issue freezes the version with an immutable JSON snapshot + SHA-256
+  (entity listeners refuse any later UPDATE/DELETE of an issued version or its items), sent /
+  viewed / accepted / rejected (reason) / cancelled (reason), revisions V2, V3… copied from the
+  latest version while older versions stay untouched, daily expiry job (and at start-up), full
+  status history and approval history. Web: action bar driven by server-side permissions, approval
+  dialogs, approvals inbox, version switcher and history timeline.
+
 ## In progress
-- Phase 6 — Approval workflow, statuses, revisions, issue snapshot.
+- Phase 7 — PDF generation, storage, download and sharing.
 
 ## Pending
-- Phases 7–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phases 8–10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -69,9 +79,9 @@ _Last updated: Phase 5._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 65 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 9 tests |
+| Backend | ✅ `mvnw verify` | ✅ 69 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 12 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 6: approval workflow, status transitions, revisions, issued snapshots, expiry.
+Phase 7: PDF templates, issued PDF storage with hash, preview, download and share links.
