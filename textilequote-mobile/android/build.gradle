@@ -18,4 +18,16 @@ buildscript {
     }
 }
 
+// Some native libraries (e.g. react-native-image-picker 8.3) hard-code an older compileSdk, but
+// React Native's fbjni requires compiling against API 36+. Align every Android library module with
+// the app's compileSdk; this changes only the SDK used to compile, not the libraries' behaviour.
+subprojects { sub ->
+    sub.afterEvaluate {
+        if (sub.plugins.hasPlugin("com.android.library")) {
+            sub.android.compileSdkVersion rootProject.ext.compileSdkVersion
+        }
+    }
+}
+
+
 apply plugin: "com.facebook.react.rootproject"
