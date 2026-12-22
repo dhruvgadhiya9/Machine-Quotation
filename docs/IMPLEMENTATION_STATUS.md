@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 2._
+_Last updated: Phase 3._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -18,11 +18,18 @@ _Last updated: Phase 2._
     permission-filtered sidebar, employees & roles management, company profile & branding,
     quotation settings, my profile (change password, active sessions).
 
+- **Phase 3 — Customers**: Flyway V2 (customers, contacts, addresses); customer CRUD with
+  auto-generated codes (`CUST-00001`, sequence table), GSTIN uniqueness, possible-duplicate warning
+  (same mobile / name) with explicit confirmation, PAN and state code derived from GSTIN, multiple
+  contacts (one primary) and billing/shipping addresses (one default per type), search by name /
+  mobile / GSTIN / code, filters, sorting, pagination, activation; web list, form, details with
+  contacts and addresses. Customer quotation history is added with the quotation module (Phase 5).
+
 ## In progress
-- Phase 3 — Customer management.
+- Phase 4 — Machine catalogue.
 
 ## Pending
-- Phases 4–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phases 5–10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -32,9 +39,9 @@ _Last updated: Phase 2._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 25 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 2 tests |
+| Backend | ✅ `mvnw verify` | ✅ 31 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 5 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 3: customers, contacts, addresses, duplicate prevention, search & filters, quotation history.
+Phase 4: categories, dynamic specification fields, machines, images, documents, accessories, tax rates.

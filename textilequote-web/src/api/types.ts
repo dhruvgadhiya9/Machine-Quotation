@@ -138,3 +138,61 @@ export interface StoredFileInfo {
   url: string
   urlExpiresAt: string
 }
+
+export type CustomerType = 'MANUFACTURER' | 'TRADER' | 'DEALER' | 'EXPORTER' | 'INSTITUTION' | 'INDIVIDUAL' | 'OTHER'
+export const CUSTOMER_TYPES: CustomerType[] = ['MANUFACTURER', 'TRADER', 'DEALER', 'EXPORTER', 'INSTITUTION', 'INDIVIDUAL', 'OTHER']
+export type AddressType = 'BILLING' | 'SHIPPING'
+
+export interface CustomerContact {
+  id: number
+  name: string
+  designation?: string
+  mobile?: string
+  email?: string
+  primary: boolean
+}
+
+export interface CustomerAddress {
+  id: number
+  addressType: AddressType
+  label?: string
+  line1: string
+  line2?: string
+  city?: string
+  state?: string
+  stateCode?: string
+  country: string
+  countryCode: string
+  pincode?: string
+  defaultAddress: boolean
+  formatted: string
+}
+
+export interface CustomerSummary {
+  id: number
+  customerCode: string
+  customerType: CustomerType
+  companyName: string
+  contactPerson?: string
+  mobile?: string
+  email?: string
+  gstin?: string
+  city?: string
+  state?: string
+  stateCode?: string
+  countryCode: string
+  status: RecordStatus
+  createdAt: string
+}
+
+export interface Customer extends CustomerSummary {
+  alternateMobile?: string
+  pan?: string
+  country: string
+  pincode?: string
+  notes?: string
+  contacts: CustomerContact[]
+  addresses: CustomerAddress[]
+  updatedAt: string
+  version: number
+}
