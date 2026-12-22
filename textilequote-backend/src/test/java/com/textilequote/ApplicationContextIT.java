@@ -1,34 +1,28 @@
 package com.textilequote;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.web.servlet.MockMvc;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class ApplicationContextIT extends AbstractIntegrationTest {
 
-    @Autowired
-    MockMvc mockMvc;
-
     @Test
     void healthEndpointIsUp() throws Exception {
-        mockMvc.perform(get("/actuator/health"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"));
+        var r = api.get("/actuator/health", null);
+        assertThat(r.status()).isEqualTo(200);
+        assertThat(r.body().path("status").asText()).isEqualTo("UP");
     }
 
     @Test
     void openApiDocumentIsPublished() throws Exception {
-        mockMvc.perform(get("/api/v1/api-docs"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.info.title").value("TextileQuote API"));
+        var r = api.get("/api/v1/api-docs", null);
+        assertThat(r.status()).isEqualTo(200);
+        assertThat(r.body().path("info").path("title").asText()).isEqualTo("TextileQuote API");
     }
 
     @Test
     void protectedEndpointsRequireAuthentication() throws Exception {
-        mockMvc.perform(get("/api/v1/customers")).andExpect(status().is4xxClientError());
+        assertThat(api.get("/api/v1/users", null).status()).isEqualTo(401);
+        assertThat(api.get("/api/v1/users", "not-a-valid-token").status()).isEqualTo(401);
     }
 }
