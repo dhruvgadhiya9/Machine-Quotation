@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 7._
+_Last updated: Phase 8._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -76,11 +76,20 @@ _Last updated: Phase 7._
   revokes the previous, revoke-all) whose first opening marks a sent quotation Viewed. Web: preview,
   issued documents card with download, hash and share dialog.
 
+- **Phase 8 — Dashboard, reports, audit**: role-scoped dashboard (own figures for users without
+  VIEW_ALL) with KPIs per currency (created, issued value, accepted value, win rate = accepted /
+  (accepted + rejected + expired), open pipeline, pending approvals), status breakdown, 12-month
+  trend chart with table view, expiring-in-7-days, recent, top customers and machines. Reports:
+  quotation register (paged), sales team, customers, machines, GST summary by HSN and rate, all
+  filterable by period, status and sales person, never summing across currencies; CSV export
+  (UTF-8 BOM, formula-injection safe, audited). Audit history UI with user names, filters and
+  CSV export.
+
 ## In progress
-- Phase 8 — Dashboard, reports, CSV exports, audit log UI.
+- Phase 9 — React Native mobile app and Android APK.
 
 ## Pending
-- Phases 9–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phase 10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -90,9 +99,9 @@ _Last updated: Phase 7._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 75 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 14 tests |
+| Backend | ✅ `mvnw verify` | ✅ 77 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 15 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 8: dashboard, reports with CSV export, audit log screens.
+Phase 9: React Native app (auth, customers, catalogue, quotation workflow, PDFs) and release APK.

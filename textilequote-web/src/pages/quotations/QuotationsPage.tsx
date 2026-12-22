@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Button, Card, DatePicker, Input, Select, Space, Table } from 'antd'
 import { PlusOutlined } from '@ant-design/icons'
@@ -48,7 +48,8 @@ export function QuotationTable({ data, loading, page, total, onPage, onSort, hid
 export function QuotationsPage() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
-  const [status, setStatus] = useState<QuotationStatus[]>([])
+  const [searchParams] = useSearchParams()
+  const [status, setStatus] = useState<QuotationStatus[]>(() => (searchParams.get('status')?.split(',').filter((s): s is QuotationStatus => (QUOTATION_STATUSES as readonly string[]).includes(s)) ?? []))
   const [range, setRange] = useState<[Dayjs | null, Dayjs | null] | null>(null)
   const [page, setPage] = useState(0)
   const [sort, setSort] = useState<string>()

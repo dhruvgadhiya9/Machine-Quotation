@@ -84,3 +84,12 @@ Base path: `/api/v1`. The live OpenAPI document is served at `/api/v1/api-docs` 
 | | `GET /reports/quotations|customers|machines|employees|discounts|gst?from=&to=` | VIEW_REPORTS |
 | | `GET /reports/{type}/export?from=&to=` (CSV) | EXPORT_REPORTS |
 | Audit | `GET /audit-logs?entityType=&entityId=&userId=` | VIEW_AUDIT_LOGS |
+
+## Dashboard, reports and audit (Phase 8)
+| Endpoint | Permission | Notes |
+|---|---|---|
+| `GET /dashboard?from&to&createdBy` | VIEW_ALL / VIEW_OWN_QUOTATIONS | own scope forced without VIEW_ALL; default last 30 days |
+| `GET /reports/quotations?from&to&status&createdBy&customerId&page&size` | VIEW_REPORTS | register, current versions |
+| `GET /reports/{sales,customers,machines,tax}` | VIEW_REPORTS | grouped per currency |
+| `GET /reports/{type}/export` | VIEW_REPORTS + EXPORT_REPORTS | CSV, audited |
+| `GET /audit-logs?entityType&entityId&userId&action&from&to`, `/audit-logs/entity-types`, `/audit-logs/export` | VIEW_AUDIT_LOGS (+ EXPORT_REPORTS for export) | |
