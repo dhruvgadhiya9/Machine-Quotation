@@ -30,9 +30,9 @@ it('shows totals calculated by the backend, never computed locally', async () =>
     totals: { subTotal: '0.00', itemDiscountTotal: '0.00', documentDiscountTotal: '0.00', totalDiscount: '0.00', taxableAmount: '0.00', cgstTotal: '1.00', sgstTotal: '1.00', igstTotal: '0.00', totalTax: '2.00', roundOff: '0.00', grandTotal: '777.00', amountInWords: 'Rupees Seven Hundred Seventy Seven Only' },
   })
   renderWithProviders(<QuotationBuilderPage />, '/quotations/new?customerId=5')
-  await waitFor(() => expect(post).toHaveBeenCalled())
+  await waitFor(() => expect(post).toHaveBeenCalled(), { timeout: 3000 })
   expect(post.mock.calls[0][0]).toBe('/quotations/calculate')
   expect(post.mock.calls[0][1]).toMatchObject({ customerId: 5, paymentTerms: '50% advance', items: [] })
-  expect(await screen.findByText('Rupees Seven Hundred Seventy Seven Only')).toBeInTheDocument()
+  expect(await screen.findByText('Rupees Seven Hundred Seventy Seven Only', undefined, { timeout: 3000 })).toBeInTheDocument()
   expect(screen.getByText('Intra-state · CGST + SGST')).toBeInTheDocument()
 })

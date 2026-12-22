@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 6._
+_Last updated: Phase 7._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -65,11 +65,22 @@ _Last updated: Phase 6._
   status history and approval history. Web: action bar driven by server-side permissions, approval
   dialogs, approvals inbox, version switcher and history timeline.
 
+- **Phase 7 — PDFs**: Thymeleaf (XHTML) + openhtmltopdf with embedded Noto Sans (SIL OFL, renders ₹),
+  one layout serving the three template codes (standard, detailed techno-commercial with per-machine
+  specification sheets and images, export with LUT declaration), per-company template settings,
+  Indian digit grouping, amount in words, HSN tax summary, bank details, signature and seal, page
+  numbers and footer. Issued versions are rendered once from the frozen snapshot inside the issue
+  transaction, stored as QUOTATION_PDF files with SHA-256 and served byte-identical afterwards
+  (integrity checked on every read, never regenerated). Draft previews carry a DRAFT watermark and
+  are not stored. Time-limited share links (random token, only its hash stored, 1–30 days, new link
+  revokes the previous, revoke-all) whose first opening marks a sent quotation Viewed. Web: preview,
+  issued documents card with download, hash and share dialog.
+
 ## In progress
-- Phase 7 — PDF generation, storage, download and sharing.
+- Phase 8 — Dashboard, reports, CSV exports, audit log UI.
 
 ## Pending
-- Phases 8–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phases 9–10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -79,9 +90,9 @@ _Last updated: Phase 6._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 69 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 12 tests |
+| Backend | ✅ `mvnw verify` | ✅ 75 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 14 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 7: PDF templates, issued PDF storage with hash, preview, download and share links.
+Phase 8: dashboard, reports with CSV export, audit log screens.

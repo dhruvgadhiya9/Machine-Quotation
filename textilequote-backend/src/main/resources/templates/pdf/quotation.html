@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Quotation PDF layout (XHTML, Thymeleaf XML mode, rendered by openhtmltopdf).
+  One layout serves the three template codes:
+    STANDARD_QUOTATION            - compact, specifications inline under each item
+    DETAILED_TECHNICAL_QUOTATION  - adds a technical section per machine with image and full specifications
+    EXPORT_QUOTATION              - export wording, currency column headings, LUT declaration, no GST split
+  Per-company template settings (accent colour, images, specs, bank, HSN, footer) are applied on top.
+  Everything shown comes from the frozen snapshot of the version.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title th:text="${s.quotationNumber()}">Quotation</title>
+  <style th:inline="text">
+    @page {
+      size: A4;
+      margin: 14mm 12mm 18mm 12mm;
+      @bottom-left { content: element(footer); }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: 'Noto Sans'; font-size: 7.5pt; color: #666; }
+    }
+    body { font-family: 'Noto Sans'; font-size: 8.6pt; color: #222; line-height: 1.35; }
+    .footer { position: running(footer); font-size: 7.5pt; color: #666; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { vertical-align: top; }
+    .accent { color: [[${accent}]]; }
+    .bar { border-bottom: 2.5pt solid [[${accent}]]; padding-bottom: 6pt; margin-bottom: 8pt; }
+    .company-name { font-size: 15pt; font-weight: bold; color: [[${accent}]]; }
+    .title { font-size: 16pt; font-weight: bold; color: [[${accent}]]; text-align: right; letter-spacing: 1pt; }
+    .meta td { padding: 1pt 0 1pt 8pt; font-size: 8.4pt; }
+    .meta .k { color: #666; text-align: right; }
+    .muted { color: #666; }
+    .small { font-size: 7.6pt; }
+    .box { border: 0.6pt solid #c9c9c9; padding: 6pt; }
+    .box-title { font-size: 7.4pt; text-transform: uppercase; letter-spacing: 0.6pt; color: [[${accent}]]; font-weight: bold; margin-bottom: 2pt; }
+    .pre { white-space: pre-wrap; }
+    .items { margin-top: 8pt; -fs-table-paginate: paginate; }
+    .items th { background-color: [[${accent}]]; color: #fff; font-weight: bold; font-size: 7.6pt; padding: 4pt 3pt; text-align: left; }
+    .items td { border-bottom: 0.5pt solid #d6d6d6; padding: 4pt 3pt; }
+    .items tr { page-break-inside: avoid; }
+    .num { text-align: right; white-space: nowrap; }
+    .c { text-align: center; }
+    .item-name { font-weight: bold; }
+    .specs { margin-top: 2pt; font-size: 7.6pt; color: #444; }
+    .specs span { white-space: nowrap; }
+    .totals { width: 46%; margin-left: 54%; margin-top: 6pt; }
+    .totals td { padding: 2pt 3pt; }
+    .totals .grand td { border-top: 1pt solid [[${accent}]]; font-weight: bold; font-size: 10pt; color: [[${accent}]]; padding-top: 4pt; }
+    .words { margin-top: 6pt; padding: 5pt 6pt; background-color: #f4f6f8; }
+    .summary { margin-top: 8pt; font-size: 7.6pt; }
+    .summary th, .summary td { border: 0.5pt solid #d0d0d0; padding: 2.5pt 3pt; }
+    .summary th { background-color: #f0f2f4; }
+    h3 { font-size: 9pt; color: [[${accent}]]; margin: 10pt 0 3pt 0; text-transform: uppercase; letter-spacing: 0.5pt; }
+    .terms td { padding: 2pt 4pt 2pt 0; }
+    .terms .k { width: 24%; font-weight: bold; }
+    .tech { page-break-inside: avoid; margin-top: 8pt; border: 0.6pt solid #d0d0d0; }
+    .tech-head { background-color: #f0f2f4; padding: 4pt 6pt; font-weight: bold; }
+    .tech td { padding: 2.5pt 6pt; border-top: 0.4pt solid #e2e2e2; }
+    .tech .k { width: 40%; color: #555; }
+    .sign { margin-top: 14pt; page-break-inside: avoid; }
+    .sign img { max-height: 42pt; max-width: 130pt; }
+    .logo { max-height: 52pt; max-width: 150pt; }
+    .item-img { max-height: 120pt; max-width: 170pt; }
+    .watermark { position: fixed; top: 95mm; left: 10mm; width: 190mm; text-align: center; font-size: 72pt; font-weight: bold;
+                 color: #d33; opacity: 0.13; transform: rotate(-35deg); }
+    .notice { margin-top: 6pt; padding: 4pt 6pt; border-left: 2.5pt solid [[${accent}]]; background-color: #f7f8fa; }
+  </style>
+</head>
+<body>
+<div class="watermark" th:if="${draft}">DRAFT</div>
+<div class="footer">
+  <span th:if="${fmt.has(t['footerText'])}" th:text="${t['footerText']}">footer</span>
+  <span th:if="${draft}"> Draft preview, not a valid quotation.</span>
+  <span th:unless="${draft}" th:text="${' ' + s.quotationNumber() + ' V' + s.versionNo()}"> number</span>
+</div>
+
+<!-- header -->
+<table class="bar">
+  <tr>
+    <td style="width: 58%;">
+      <table>
+        <tr>
+          <td th:if="${logo != null}" style="width: 1%; padding-right: 8pt;"><img class="logo" th:src="${logo}" alt="logo"/></td>
+          <td>
+            <div class="company-name" th:text="${c['name']}">Company</div>
+            <div class="small pre" th:text="${c['registeredAddress']}">address</div>
+            <div class="small">
+              <span th:if="${fmt.has(c['mobile'])}" th:text="${'Ph: ' + c['mobile']}"/>
+              <span th:if="${fmt.has(c['email'])}" th:text="${'  ' + c['email']}"/>
+              <span th:if="${fmt.has(c['website'])}" th:text="${'  ' + c['website']}"/>
+            </div>
+            <div class="small">
+              <span th:if="${fmt.has(c['gstin'])}" th:text="${'GSTIN: ' + c['gstin']}"/>
+              <span th:if="${fmt.has(c['pan'])}" th:text="${'  PAN: ' + c['pan']}"/>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td style="width: 42%;">
+      <div class="title" th:text="${export ? 'EXPORT QUOTATION' : (technical ? 'TECHNO-COMMERCIAL OFFER' : 'QUOTATION')}">QUOTATION</div>
+      <table class="meta">
+        <tr><td class="k">Quotation no.</td><td><b th:text="${s.quotationNumber()}">QT</b></td></tr>
+        <tr><td class="k">Revision</td><td th:text="${'V' + s.versionNo()}">V1</td></tr>
+        <tr><td class="k">Date</td><td th:text="${fmt.date(v.quotationDate())}">date</td></tr>
+        <tr><td class="k">Valid until</td><td th:text="${fmt.date(v.validUntil())}">date</td></tr>
+        <tr th:if="${fmt.has(v.reference())}"><td class="k">Reference</td><td th:text="${v.reference()}">ref</td></tr>
+        <tr th:if="${export}"><td class="k">Currency</td><td th:text="${v.currency()}">INR</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<!-- parties -->
+<table>
+  <tr>
+    <td class="box" style="width: 50%;">
+      <div class="box-title">Bill to</div>
+      <div><b th:text="${v.customerName()}">Customer</b></div>
+      <div class="pre" th:if="${fmt.has(v.billingAddress())}" th:text="${v.billingAddress()}">address</div>
+      <div th:if="${fmt.has(v.customerGstin())}" th:text="${'GSTIN: ' + v.customerGstin()}">gstin</div>
+      <div th:if="${fmt.has(v.customerContactPerson())}" th:text="${'Attn: ' + v.customerContactPerson()}">contact</div>
+      <div class="small">
+        <span th:if="${fmt.has(v.customerMobile())}" th:text="${v.customerMobile()}"/>
+        <span th:if="${fmt.has(v.customerEmail())}" th:text="${'  ' + v.customerEmail()}"/>
+      </div>
+    </td>
+    <td style="width: 2%;"/>
+    <td class="box" style="width: 48%;">
+      <div class="box-title">Ship to</div>
+      <div class="pre" th:text="${fmt.has(v.shippingAddress()) ? v.shippingAddress() : (fmt.has(v.billingAddress()) ? v.billingAddress() : v.customerName())}">address</div>
+      <div class="small" style="margin-top: 3pt;">
+        <div th:if="${fmt.has(v.placeOfSupplyStateCode())}" th:text="${'Place of supply: state code ' + v.placeOfSupplyStateCode()}">pos</div>
+        <div th:text="${supplyLabel + ' / ' + treatmentLabel}">supply</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<div th:if="${fmt.has(v.subject())}" style="margin-top: 8pt;"><b>Subject: </b><span th:text="${v.subject()}">subject</span></div>
+<div th:if="${fmt.has(v.customerNotes())}" class="pre" style="margin-top: 4pt;" th:text="${v.customerNotes()}">notes</div>
+
+<!-- items -->
+<table class="items">
+  <thead>
+  <tr>
+    <th style="width: 4%;" class="c">#</th>
+    <th>Description</th>
+    <th th:if="${showHsn}" style="width: 8%;">HSN/SAC</th>
+    <th style="width: 6%;" class="num">Qty</th>
+    <th style="width: 12%;" class="num" th:text="${'Rate (' + v.currency() + ')'}">Rate</th>
+    <th th:if="${hasDiscount}" style="width: 9%;" class="num">Discount</th>
+    <th th:if="${taxed}" style="width: 12%;" class="num">Taxable</th>
+    <th th:if="${taxed}" style="width: 10%;" class="num" th:text="${intra ? 'CGST+SGST' : 'IGST'}">GST</th>
+    <th style="width: 13%;" class="num" th:text="${'Amount (' + v.currency() + ')'}">Amount</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="i : ${v.items()}">
+    <td class="c" th:text="${i.lineNo()}">1</td>
+    <td>
+      <div class="item-name" th:text="${i.name()}">name</div>
+      <div class="small muted">
+        <span th:if="${fmt.has(i.itemCode())}" th:text="${i.itemCode()}"/>
+        <span th:if="${fmt.has(i.brand())}" th:text="${'  Brand: ' + i.brand()}"/>
+        <span th:if="${fmt.has(i.modelNumber())}" th:text="${'  Model: ' + i.modelNumber()}"/>
+      </div>
+      <div class="small pre" th:if="${fmt.has(i.description())}" th:text="${i.description()}">desc</div>
+      <div class="specs" th:if="${showSpecs and !technical and i.showSpecs() and !#lists.isEmpty(i.specifications())}">
+        <span th:each="sp, st : ${i.specifications()}" th:text="${sp.label() + ': ' + sp.value() + (st.last ? '' : ' | ')}">spec</span>
+      </div>
+      <div class="small muted" th:if="${fmt.has(i.warrantyText())}" th:text="${'Warranty: ' + i.warrantyText()}">warranty</div>
+    </td>
+    <td th:if="${showHsn}" th:text="${i.hsnCode()}">hsn</td>
+    <td class="num" th:text="${fmt.qty(i.quantity()) + (fmt.has(i.unit()) ? ' ' + i.unit() : '')}">1</td>
+    <td class="num" th:text="${fmt.amount(i.unitPrice())}">0</td>
+    <td th:if="${hasDiscount}" class="num" th:text="${fmt.positive(i.itemDiscountAmount()) ? fmt.amount(i.itemDiscountAmount()) : '-'}">0</td>
+    <td th:if="${taxed}" class="num" th:text="${fmt.amount(i.taxableAmount())}">0</td>
+    <td th:if="${taxed}" class="num">
+      <div th:text="${fmt.rate(i.gstRate())}">18%</div>
+      <div class="small muted" th:text="${fmt.amount(intra ? fmt.sum(i.cgstAmount(), i.sgstAmount()) : fmt.sum(i.igstAmount(), null))}">0</div>
+    </td>
+    <td class="num" th:text="${fmt.amount(i.totalAmount())}">0</td>
+  </tr>
+  </tbody>
+</table>
+
+<!-- totals -->
+<table class="totals">
+  <tr><td>Sub total</td><td class="num" th:text="${fmt.money(v.totals().subTotal())}">0</td></tr>
+  <tr th:if="${fmt.positive(v.totals().totalDiscount())}"><td>Discount</td><td class="num" th:text="${'- ' + fmt.money(v.totals().totalDiscount())}">0</td></tr>
+  <tr th:if="${taxed}"><td>Taxable value</td><td class="num" th:text="${fmt.money(v.totals().taxableAmount())}">0</td></tr>
+  <tr th:if="${fmt.positive(v.totals().cgstTotal())}"><td>CGST</td><td class="num" th:text="${fmt.money(v.totals().cgstTotal())}">0</td></tr>
+  <tr th:if="${fmt.positive(v.totals().sgstTotal())}"><td>SGST</td><td class="num" th:text="${fmt.money(v.totals().sgstTotal())}">0</td></tr>
+  <tr th:if="${fmt.positive(v.totals().igstTotal())}"><td>IGST</td><td class="num" th:text="${fmt.money(v.totals().igstTotal())}">0</td></tr>
+  <tr th:if="${fmt.nonZero(v.totals().roundOff())}"><td>Round off</td><td class="num" th:text="${fmt.money(v.totals().roundOff())}">0</td></tr>
+  <tr class="grand"><td>Grand total</td><td class="num" th:text="${fmt.money(v.totals().grandTotal())}">0</td></tr>
+</table>
+<div class="words"><b>Amount in words: </b><span th:text="${v.totals().amountInWords()}">words</span></div>
+
+<div class="notice" th:if="${export and v.taxTreatment().name() == 'ZERO_RATED_LUT'}">
+  Supply meant for export / supply to SEZ unit or developer under bond or Letter of Undertaking without payment of integrated tax.
+</div>
+<div class="notice" th:if="${v.taxTreatment().name() == 'UNREGISTERED_SUPPLIER'}">GST is not charged on this quotation.</div>
+
+<!-- tax summary -->
+<table class="summary" th:if="${showHsn and taxed and !#lists.isEmpty(v.taxSummary())}">
+  <tr>
+    <th>HSN/SAC</th><th class="num">Rate</th><th class="num">Taxable value</th>
+    <th class="num" th:if="${intra}">CGST</th><th class="num" th:if="${intra}">SGST</th>
+    <th class="num" th:unless="${intra}">IGST</th><th class="num">Total tax</th>
+  </tr>
+  <tr th:each="r : ${v.taxSummary()}">
+    <td th:text="${fmt.has(r.hsnCode()) ? r.hsnCode() : '-'}">hsn</td>
+    <td class="num" th:text="${fmt.rate(r.rate())}">18%</td>
+    <td class="num" th:text="${fmt.amount(r.taxableAmount())}">0</td>
+    <td class="num" th:if="${intra}" th:text="${fmt.amount(r.cgst())}">0</td>
+    <td class="num" th:if="${intra}" th:text="${fmt.amount(r.sgst())}">0</td>
+    <td class="num" th:unless="${intra}" th:text="${fmt.amount(r.igst())}">0</td>
+    <td class="num" th:text="${fmt.amount(r.totalTax())}">0</td>
+  </tr>
+</table>
+
+<!-- technical section -->
+<div th:if="${technical and !#lists.isEmpty(technicalItems)}">
+  <h3>Technical specifications</h3>
+  <table class="tech" th:each="i : ${technicalItems}">
+    <tr><td class="tech-head" colspan="2" th:text="${i.lineNo() + '. ' + i.name() + (fmt.has(i.modelNumber()) ? ' (' + i.modelNumber() + ')' : '')}">machine</td></tr>
+    <tr th:if="${showImages and i.imageFileId() != null and itemImages[i.imageFileId()] != null}">
+      <td colspan="2" style="text-align: center; padding: 6pt;"><img class="item-img" th:src="${itemImages[i.imageFileId()]}" alt="machine"/></td>
+    </tr>
+    <tr th:if="${fmt.has(i.categoryName())}"><td class="k">Category</td><td th:text="${i.categoryName()}">cat</td></tr>
+    <tr th:if="${fmt.has(i.brand())}"><td class="k">Brand</td><td th:text="${i.brand()}">brand</td></tr>
+    <tr th:each="sp : ${i.specifications()}"><td class="k" th:text="${sp.label()}">label</td><td th:text="${sp.value()}">value</td></tr>
+    <tr th:if="${fmt.has(i.warrantyText())}"><td class="k">Warranty</td><td th:text="${i.warrantyText()}">warranty</td></tr>
+  </table>
+</div>
+
+<!-- terms -->
+<div th:if="${fmt.has(v.paymentTerms()) or fmt.has(v.deliveryTerms()) or fmt.has(v.warrantyTerms()) or fmt.has(v.installationTerms()) or fmt.has(v.validityTerms()) or fmt.has(v.otherConditions())}">
+  <h3>Terms and conditions</h3>
+  <table class="terms">
+    <tr th:if="${fmt.has(v.paymentTerms())}"><td class="k">Payment</td><td class="pre" th:text="${v.paymentTerms()}">x</td></tr>
+    <tr th:if="${fmt.has(v.deliveryTerms())}"><td class="k">Delivery</td><td class="pre" th:text="${v.deliveryTerms()}">x</td></tr>
+    <tr th:if="${fmt.has(v.warrantyTerms())}"><td class="k">Warranty</td><td class="pre" th:text="${v.warrantyTerms()}">x</td></tr>
+    <tr th:if="${fmt.has(v.installationTerms())}"><td class="k">Installation</td><td class="pre" th:text="${v.installationTerms()}">x</td></tr>
+    <tr th:if="${fmt.has(v.validityTerms())}"><td class="k">Validity</td><td class="pre" th:text="${v.validityTerms()}">x</td></tr>
+    <tr th:if="${fmt.has(v.otherConditions())}"><td class="k">Other conditions</td><td class="pre" th:text="${v.otherConditions()}">x</td></tr>
+  </table>
+</div>
+
+<!-- bank and signature -->
+<table class="sign">
+  <tr>
+    <td style="width: 55%;">
+      <div th:if="${showBank and fmt.has(c['accountNumber'])}" class="box">
+        <div class="box-title">Bank details</div>
+        <div th:if="${fmt.has(c['bankName'])}" th:text="${'Bank: ' + c['bankName'] + (fmt.has(c['bankBranch']) ? ', ' + c['bankBranch'] : '')}">bank</div>
+        <div th:if="${fmt.has(c['accountHolder'])}" th:text="${'Account name: ' + c['accountHolder']}">holder</div>
+        <div th:text="${'Account no.: ' + c['accountNumber']}">acc</div>
+        <div th:if="${fmt.has(c['ifsc'])}" th:text="${'IFSC: ' + c['ifsc']}">ifsc</div>
+        <div th:if="${fmt.has(c['upiId'])}" th:text="${'UPI: ' + c['upiId']}">upi</div>
+      </div>
+    </td>
+    <td style="width: 45%; text-align: right;">
+      <div th:text="${'For ' + c['name']}">For company</div>
+      <div style="height: 46pt; margin-top: 4pt;">
+        <img th:if="${seal != null and !draft}" th:src="${seal}" alt="seal" style="margin-right: 6pt;"/>
+        <img th:if="${signature != null and !draft}" th:src="${signature}" alt="signature"/>
+      </div>
+      <div><b th:text="${fmt.has(c['authorizedSignatory']) ? c['authorizedSignatory'] : 'Authorised signatory'}">name</b></div>
+      <div class="small muted" th:if="${fmt.has(c['signatoryDesignation'])}" th:text="${c['signatoryDesignation']}">designation</div>
+      <div class="small muted" th:if="${!draft and fmt.has(s.issuedByName())}" th:text="${'Prepared by ' + s.issuedByName()}">issued</div>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

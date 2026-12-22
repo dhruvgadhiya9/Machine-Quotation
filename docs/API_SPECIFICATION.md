@@ -71,7 +71,10 @@ Base path: `/api/v1`. The live OpenAPI document is served at `/api/v1/api-docs` 
 | | `PUT /quotations/{id}` (current draft) | UPDATE_OWN_DRAFTS / UPDATE_ALL_DRAFTS |
 | | `POST /quotations/{id}/submit`, `/withdraw`, `/issue`, `/revise`, `/cancel` (reason) | see workflow |
 | | `POST /quotations/{id}/status` (SENT, VIEWED, ACCEPTED, REJECTED, CANCELLED) | ISSUE_QUOTATIONS or owner |
-| | `GET /quotations/{id}/pdf?version=` (issued PDF), `GET /quotations/{id}/preview-pdf` (draft) | DOWNLOAD_QUOTATIONS |
+| | `GET /quotations/{id}/pdf?version=&inline=` (stored issued PDF) | DOWNLOAD_QUOTATIONS |
+| | `GET /quotations/{id}/preview` (draft with watermark, or the stored PDF), `GET /quotations/{id}/documents` | view |
+| | `POST /quotations/{id}/share` `{versionNo?, days 1-30}`, `DELETE /quotations/{id}/share` | DOWNLOAD_QUOTATIONS |
+| | `GET /public/quotation-documents/{token}` (no login; token hash stored; marks SENT as VIEWED) | public |
 | | `GET /quotations/{id}/share-link` | DOWNLOAD_QUOTATIONS |
 | Approvals | `GET /approvals?status=PENDING`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject` | APPROVE_QUOTATIONS |
 | | `GET /quotations/{id}/approvals` | VIEW_ALL / VIEW_OWN |

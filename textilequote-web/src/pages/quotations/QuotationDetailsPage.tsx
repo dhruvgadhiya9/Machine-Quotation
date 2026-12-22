@@ -9,6 +9,7 @@ import { ErrorState, Loading, PageHeader, StatusTag } from '../../components/com
 import { formatDate, formatDateTime, formatMoney } from '../../utils/format'
 import { QuotationView } from './QuotationView'
 import { QuotationActionsBar } from './QuotationActions'
+import { DocumentsCard, PreviewButton } from './QuotationDocuments'
 
 export function QuotationDetailsPage() {
   const { id } = useParams()
@@ -37,6 +38,7 @@ export function QuotationDetailsPage() {
         actions={
           <>
             {data.actions.canEdit && <Button type="primary" icon={<EditOutlined />} onClick={() => navigate(`/quotations/${data.id}/edit`)}>Edit draft</Button>}
+            <PreviewButton quotation={data} />
             <QuotationActionsBar quotation={data} />
           </>
         }
@@ -54,6 +56,7 @@ export function QuotationDetailsPage() {
           {shown ? <QuotationView version={shown} showInternal /> : version.isError ? <ErrorState error={version.error} /> : <Loading />}
         </Col>
         <Col xs={24} xl={6}>
+          {data.versions.some((v) => v.locked) && <DocumentsCard quotation={data} />}
           <Card size="small" title="History">
             {history.isError ? <ErrorState error={history.error} /> : (
               <Timeline
