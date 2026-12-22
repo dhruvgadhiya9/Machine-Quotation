@@ -338,3 +338,265 @@ export interface Accessory {
   updatedAt: string
   version: number
 }
+
+// --- Quotations (Phase 5+) ---------------------------------------------------------------------
+
+export type QuotationStatus = 'DRAFT' | 'PENDING_APPROVAL' | 'APPROVED' | 'ISSUED' | 'SENT' | 'VIEWED' | 'ACCEPTED' | 'REJECTED' | 'EXPIRED' | 'CANCELLED'
+export const QUOTATION_STATUSES: QuotationStatus[] = ['DRAFT', 'PENDING_APPROVAL', 'APPROVED', 'ISSUED', 'SENT', 'VIEWED', 'ACCEPTED', 'REJECTED', 'EXPIRED', 'CANCELLED']
+export type LineKind = 'MACHINE' | 'ACCESSORY' | 'CHARGE'
+export type ChargeType = 'INSTALLATION' | 'TRANSPORTATION' | 'PACKING' | 'OTHER'
+export type DiscountType = 'NONE' | 'PERCENT' | 'FIXED'
+export type SupplyType = 'DOMESTIC' | 'SEZ_WITH_PAYMENT' | 'SEZ_WITHOUT_PAYMENT' | 'EXPORT_WITH_PAYMENT' | 'EXPORT_WITHOUT_PAYMENT'
+export type TaxTreatment = 'INTRA_STATE' | 'INTER_STATE' | 'IGST' | 'ZERO_RATED_LUT' | 'UNREGISTERED_SUPPLIER'
+
+export const SUPPLY_TYPES: { value: SupplyType; label: string }[] = [
+  { value: 'DOMESTIC', label: 'Domestic' },
+  { value: 'SEZ_WITH_PAYMENT', label: 'SEZ — with payment of IGST' },
+  { value: 'SEZ_WITHOUT_PAYMENT', label: 'SEZ — under LUT (without payment)' },
+  { value: 'EXPORT_WITH_PAYMENT', label: 'Export — with payment of IGST' },
+  { value: 'EXPORT_WITHOUT_PAYMENT', label: 'Export — under LUT (without payment)' },
+]
+export const TAX_TREATMENT_LABELS: Record<TaxTreatment, string> = {
+  INTRA_STATE: 'Intra-state · CGST + SGST',
+  INTER_STATE: 'Inter-state · IGST',
+  IGST: 'Export / SEZ · IGST',
+  ZERO_RATED_LUT: 'Zero rated · LUT / bond',
+  UNREGISTERED_SUPPLIER: 'No GST (supplier not registered)',
+}
+
+export interface ItemRequest {
+  itemType: LineKind
+  machineId?: number
+  accessoryId?: number
+  chargeType?: ChargeType
+  name?: string
+  description?: string
+  hsnCode?: string
+  unit?: string
+  quantity: string
+  unitPrice?: string
+  pricingType?: PricingType
+  discountType?: DiscountType
+  discountValue?: string
+  gstClassification?: GstClassification
+  gstRate?: string
+  showSpecs?: boolean
+  specifications?: { label: string; value: string }[]
+}
+
+export interface QuotationRequest {
+  customerId?: number
+  billingAddressId?: number
+  shippingAddressId?: number
+  subject?: string
+  reference?: string
+  quotationDate?: string
+  validUntil?: string
+  currency?: string
+  templateCode?: string
+  supplyType?: SupplyType
+  documentDiscountType?: DiscountType
+  documentDiscountValue?: string
+  roundOff?: boolean
+  paymentTerms?: string
+  deliveryTerms?: string
+  warrantyTerms?: string
+  installationTerms?: string
+  validityTerms?: string
+  otherConditions?: string
+  customerNotes?: string
+  internalNotes?: string
+  items: ItemRequest[]
+  version?: number
+}
+
+export interface QuotationItem {
+  id?: number
+  lineNo: number
+  itemType: LineKind
+  machineId?: number
+  accessoryId?: number
+  chargeType?: ChargeType
+  itemCode?: string
+  name: string
+  description?: string
+  brand?: string
+  modelNumber?: string
+  categoryName?: string
+  hsnCode?: string
+  unit: string
+  warrantyText?: string
+  imageUrl?: string
+  showSpecs: boolean
+  quantity: string
+  cataloguePrice?: string
+  unitPrice: string
+  pricingType: PricingType
+  discountType: DiscountType
+  discountValue: string
+  gstClassification: GstClassification
+  gstRate: string
+  grossAmount: string
+  itemDiscountAmount: string
+  documentDiscountAmount: string
+  taxableAmount: string
+  cgstRate: string
+  cgstAmount: string
+  sgstRate: string
+  sgstAmount: string
+  igstRate: string
+  igstAmount: string
+  totalAmount: string
+  specifications: { label: string; value: string }[]
+}
+
+export interface QuotationTotals {
+  subTotal: string
+  itemDiscountTotal: string
+  documentDiscountTotal: string
+  totalDiscount: string
+  taxableAmount: string
+  cgstTotal: string
+  sgstTotal: string
+  igstTotal: string
+  totalTax: string
+  roundOff: string
+  grandTotal: string
+  amountInWords: string
+}
+
+export interface QuotationVersion {
+  id?: number
+  versionNo: number
+  locked: boolean
+  subject?: string
+  reference?: string
+  quotationDate: string
+  validUntil?: string
+  currency: string
+  templateCode: string
+  customerId: number
+  customerName: string
+  customerCode?: string
+  customerGstin?: string
+  customerContactPerson?: string
+  customerMobile?: string
+  customerEmail?: string
+  customerStateCode?: string
+  billingAddressId?: number
+  billingAddress?: string
+  billingStateCode?: string
+  shippingAddressId?: number
+  shippingAddress?: string
+  shippingStateCode?: string
+  supplyType: SupplyType
+  taxTreatment: TaxTreatment
+  supplierStateCode?: string
+  placeOfSupplyStateCode?: string
+  documentDiscountType: DiscountType
+  documentDiscountValue: string
+  roundOffEnabled: boolean
+  paymentTerms?: string
+  deliveryTerms?: string
+  warrantyTerms?: string
+  installationTerms?: string
+  validityTerms?: string
+  otherConditions?: string
+  customerNotes?: string
+  internalNotes?: string
+  items: QuotationItem[]
+  totals: QuotationTotals
+  taxSummary: { hsnCode?: string; rate: string; taxableAmount: string; cgst: string; sgst: string; igst: string; totalTax: string }[]
+  issuedAt?: string
+  issuedBy?: { id: number; name: string }
+  createdAt?: string
+  updatedAt?: string
+  version: number
+}
+
+export interface QuotationActions {
+  canEdit: boolean
+  canSubmit: boolean
+  canIssue: boolean
+  canApprove: boolean
+  canRevise: boolean
+  canCancel: boolean
+  canMarkSent: boolean
+  canRecordOutcome: boolean
+  canDownload: boolean
+}
+
+export interface Quotation {
+  id: number
+  quotationNumber: string
+  status: QuotationStatus
+  customer: { id: number; name: string }
+  createdBy: { id: number; name: string }
+  currentVersionNo: number
+  quotationDate: string
+  validUntil?: string
+  currency: string
+  grandTotal: string
+  statusChangedAt: string
+  createdAt: string
+  updatedAt: string
+  version: number
+  current: QuotationVersion
+  versions: { versionNo: number; locked: boolean; grandTotal: string; issuedAt?: string; createdAt: string }[]
+  actions: QuotationActions
+}
+
+export interface QuotationSummary {
+  id: number
+  quotationNumber: string
+  status: QuotationStatus
+  customerId: number
+  customerName: string
+  createdBy: { id: number; name: string }
+  currentVersionNo: number
+  quotationDate: string
+  validUntil?: string
+  currency: string
+  grandTotal: string
+  updatedAt: string
+}
+
+export interface QuotationDefaults {
+  quotationDate: string
+  validUntil: string
+  currency: string
+  templateCode: string
+  roundOff: boolean
+  approvalRequired: boolean
+  supplyType: SupplyType
+  supplierStateCode?: string
+  supplierRegistered: boolean
+  paymentTerms?: string
+  deliveryTerms?: string
+  warrantyTerms?: string
+  installationTerms?: string
+  otherConditions?: string
+}
+
+export interface QuotationTemplate {
+  id: number
+  code: string
+  name: string
+  description?: string
+  accentColor: string
+  showImages: boolean
+  showSpecs: boolean
+  showBank: boolean
+  showHsn: boolean
+  footerText?: string
+  active: boolean
+}
+
+export interface HistoryEntry {
+  fromStatus?: QuotationStatus
+  toStatus: QuotationStatus
+  versionNo: number
+  changedBy?: { id: number; name: string }
+  comment?: string
+  at: string
+}

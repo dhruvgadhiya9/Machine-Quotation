@@ -69,7 +69,7 @@ public class MachineMapper {
         return machines.stream().map(m -> new MachineDtos.MachineSummary(m.getId(), m.getMachineCode(), m.getName(),
                 new MachineDtos.CategoryRef(m.getCategory().getId(), m.getCategory().getName()), m.getBrand(),
                 m.getModelNumber(), m.getStandardPrice(), m.getCurrency(), m.getPricingType(), m.getGstRate(),
-                m.getStatus(), fileService.urlOrNull(files.get(primaryFileByMachine.get(m.getId()))),
+                m.getStatus(), fileService.urlOrNull(primaryFileByMachine.containsKey(m.getId()) ? files.get(primaryFileByMachine.get(m.getId())) : null),
                 m.getUpdatedAt())).toList();
     }
 

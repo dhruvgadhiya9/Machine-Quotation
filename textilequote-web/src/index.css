@@ -4,3 +4,4 @@ body { background: #f4f6f9; -webkit-font-smoothing: antialiased; }
 .page-header h2 { margin: 0; font-size: 20px; font-weight: 600; color: #0f172a; }
 .muted { color: #64748b; }
 .amount { font-variant-numeric: tabular-nums; text-align: right; }
+.row-error > td { background: #fff1f0 !important; }

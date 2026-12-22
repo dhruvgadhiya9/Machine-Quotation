@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 4._
+_Last updated: Phase 5._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -39,11 +39,27 @@ _Last updated: Phase 4._
   form with dynamic specification inputs, machine details with image/document management,
   accessories, GST rates in settings.
 
+- **Phase 5 — Quotation builder & GST engine**: `PricingEngine` (BigDecimal, HALF_UP; intra-state
+  CGST+SGST, inter-state IGST, export/SEZ with or without payment, unregistered supplier;
+  inclusive/exclusive prices; exempt/nil/non-GST/zero-rated lines; percent/fixed item discounts;
+  document discount allocated to goods lines with exact remainder; round off; HSN tax summary) with
+  22 unit tests; amount in words (Indian lakh/crore system for INR). Flyway V4 (quotations,
+  quotation_versions, quotation_items, quotation_item_specs, quotation_status_history,
+  quotation_approvals, quotation_documents, quotation_templates). Server-side assembly copies
+  catalogue data (names, catalogue prices, HSN, specs, warranty, images) into lines; `POST
+  /quotations/calculate` gives a stateless preview identical to what is saved; drafts with
+  `QT-YYYY-0001` numbering from the locked sequence table; optimistic locking; own/all
+  visibility; immutable-version guards on the entities; quoted machines cannot be deleted;
+  three PDF templates seeded per company. Web: 4-step builder (customer with inline creation,
+  machine picker with suggested accessories, editable lines and specs, charges, pricing & terms,
+  review) with live backend totals; quotation list with filters; quotation details with versions
+  and history; customer quotation history.
+
 ## In progress
-- Phase 5 — Quotation builder and GST pricing engine.
+- Phase 6 — Approval workflow, statuses, revisions, issue snapshot.
 
 ## Pending
-- Phases 6–10 (see `DEVELOPMENT_ROADMAP.md`).
+- Phases 7–10 (see `DEVELOPMENT_ROADMAP.md`).
 
 ## Known bugs / limitations
 - Bean validation runs before method-security checks, so an unauthorised caller sending an invalid
@@ -53,9 +69,9 @@ _Last updated: Phase 4._
 ## Build status
 | Project | Build | Tests |
 |---|---|---|
-| Backend | ✅ `mvnw verify` | ✅ 38 tests (unit + Testcontainers MySQL integration) |
-| Web | ✅ `npm run build` | ✅ 7 tests |
+| Backend | ✅ `mvnw verify` | ✅ 65 tests (unit + Testcontainers MySQL integration) |
+| Web | ✅ `npm run build` | ✅ 9 tests |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 5: pricing engine, quotation drafts, builder UI, customer quotation history.
+Phase 6: approval workflow, status transitions, revisions, issued snapshots, expiry.

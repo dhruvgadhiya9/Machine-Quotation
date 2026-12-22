@@ -13,7 +13,7 @@ index starting with `company_id`. Schema is created exclusively by Flyway migrat
 | V1 | companies, company_settings, permissions, roles, role_permissions, users, user_sessions, password_reset_tokens, files, audit_logs, document_sequences |
 | V2 | customers, customer_contacts, customer_addresses |
 | V3 | tax_rates, machine_categories, specification_fields, machines, machine_specifications, machine_images, machine_documents, accessories, machine_accessories |
-| V4 | quotation_templates, quotations, quotation_versions, quotation_items, quotation_item_specs, quotation_documents, quotation_approvals |
+| V4 | quotation_templates, quotations, quotation_versions, quotation_items, quotation_item_specs, quotation_status_history, quotation_documents, quotation_approvals |
 
 ## Tables
 
