@@ -1,6 +1,7 @@
 # IDE
 .idea/
 .vscode/
+*.iml
 
 # OS
 .DS_Store
@@ -9,8 +10,17 @@ Thumbs.db
 # Env / secrets
 .env
 .env.*
+!.env.example
+*.keystore
+!debug.keystore
+*.jks
 
 # Dependencies & builds
 node_modules/
 dist/
 build/
+target/
+*.log
+
+# Local runtime data
+textilequote-backend/data/

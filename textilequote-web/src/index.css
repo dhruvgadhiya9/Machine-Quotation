@@ -1,0 +1,6 @@
+html, body, #root { height: 100%; margin: 0; }
+body { background: #f4f6f9; -webkit-font-smoothing: antialiased; }
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.page-header h2 { margin: 0; font-size: 20px; font-weight: 600; color: #0f172a; }
+.muted { color: #64748b; }
+.amount { font-variant-numeric: tabular-nums; text-align: right; }
