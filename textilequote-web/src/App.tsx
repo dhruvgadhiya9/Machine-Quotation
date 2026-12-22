@@ -11,6 +11,8 @@ import { DashboardPage } from './pages/dashboard/DashboardPage'
 import { EmployeesPage } from './pages/employees/EmployeesPage'
 import { SettingsPage } from './pages/settings/SettingsPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
+import { CustomerEditPage, CustomersPage } from './pages/customers/CustomersPage'
+import { CustomerDetailsPage } from './pages/customers/CustomerDetailsPage'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -43,6 +45,10 @@ export default function App() {
         <Route index element={<DashboardPage />} />
         <Route path="employees" element={<RequirePerm perm={['VIEW_USERS']}><EmployeesPage /></RequirePerm>} />
         <Route path="settings" element={<RequirePerm perm={['VIEW_COMPANY']}><SettingsPage /></RequirePerm>} />
+        <Route path="customers" element={<RequirePerm perm={['VIEW_CUSTOMERS']}><CustomersPage /></RequirePerm>} />
+        <Route path="customers/new" element={<RequirePerm perm={['CREATE_CUSTOMERS']}><CustomerEditPage /></RequirePerm>} />
+        <Route path="customers/:id" element={<RequirePerm perm={['VIEW_CUSTOMERS']}><CustomerDetailsPage /></RequirePerm>} />
+        <Route path="customers/:id/edit" element={<RequirePerm perm={['UPDATE_CUSTOMERS']}><CustomerEditPage /></RequirePerm>} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<Result status="404" title="Page not found" />} />
       </Route>

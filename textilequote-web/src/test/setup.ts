@@ -16,3 +16,11 @@ Object.defineProperty(window, 'matchMedia', {
 })
 
 window.getComputedStyle = ((original) => (elt: Element) => original(elt))(window.getComputedStyle)
+
+// jsdom lacks ResizeObserver, used by Ant Design's Select and Table.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+;(globalThis as unknown as { ResizeObserver: typeof ResizeObserverStub }).ResizeObserver = ResizeObserverStub

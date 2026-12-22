@@ -1,0 +1,72 @@
+-- Phase 3: customers, contacts, addresses
+
+CREATE TABLE customers (
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    company_id       BIGINT       NOT NULL,
+    customer_code    VARCHAR(30)  NOT NULL,
+    customer_type    VARCHAR(30)  NOT NULL,
+    company_name     VARCHAR(200) NOT NULL,
+    contact_person   VARCHAR(150),
+    mobile           VARCHAR(20),
+    alternate_mobile VARCHAR(20),
+    email            VARCHAR(190),
+    gstin            VARCHAR(15),
+    pan              VARCHAR(10),
+    country          VARCHAR(100) NOT NULL DEFAULT 'India',
+    country_code     VARCHAR(2)   NOT NULL DEFAULT 'IN',
+    state            VARCHAR(100),
+    state_code       VARCHAR(2),
+    city             VARCHAR(100),
+    pincode          VARCHAR(12),
+    notes            TEXT,
+    status           VARCHAR(20)  NOT NULL DEFAULT 'ACTIVE',
+    created_by       BIGINT,
+    version          BIGINT       NOT NULL DEFAULT 0,
+    created_at       DATETIME(6)  NOT NULL,
+    updated_at       DATETIME(6)  NOT NULL,
+    CONSTRAINT uq_customers_code UNIQUE (company_id, customer_code),
+    CONSTRAINT uq_customers_gstin UNIQUE (company_id, gstin),
+    CONSTRAINT fk_customers_company FOREIGN KEY (company_id) REFERENCES companies (id),
+    CONSTRAINT fk_customers_created_by FOREIGN KEY (created_by) REFERENCES users (id),
+    INDEX idx_customers_name (company_id, company_name),
+    INDEX idx_customers_mobile (company_id, mobile),
+    INDEX idx_customers_status (company_id, status)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+CREATE TABLE customer_contacts (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    company_id  BIGINT       NOT NULL,
+    customer_id BIGINT       NOT NULL,
+    name        VARCHAR(150) NOT NULL,
+    designation VARCHAR(100),
+    mobile      VARCHAR(20),
+    email       VARCHAR(190),
+    is_primary  BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at  DATETIME(6)  NOT NULL,
+    updated_at  DATETIME(6)  NOT NULL,
+    CONSTRAINT fk_customer_contacts_customer FOREIGN KEY (customer_id) REFERENCES customers (id) ON DELETE CASCADE,
+    CONSTRAINT fk_customer_contacts_company FOREIGN KEY (company_id) REFERENCES companies (id),
+    INDEX idx_customer_contacts_customer (customer_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+CREATE TABLE customer_addresses (
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    company_id   BIGINT       NOT NULL,
+    customer_id  BIGINT       NOT NULL,
+    address_type VARCHAR(20)  NOT NULL,
+    label        VARCHAR(100),
+    line1        VARCHAR(255) NOT NULL,
+    line2        VARCHAR(255),
+    city         VARCHAR(100),
+    state        VARCHAR(100),
+    state_code   VARCHAR(2),
+    country      VARCHAR(100) NOT NULL DEFAULT 'India',
+    country_code VARCHAR(2)   NOT NULL DEFAULT 'IN',
+    pincode      VARCHAR(12),
+    is_default   BOOLEAN      NOT NULL DEFAULT FALSE,
+    created_at   DATETIME(6)  NOT NULL,
+    updated_at   DATETIME(6)  NOT NULL,
+    CONSTRAINT fk_customer_addresses_customer FOREIGN KEY (customer_id) REFERENCES customers (id) ON DELETE CASCADE,
+    CONSTRAINT fk_customer_addresses_company FOREIGN KEY (company_id) REFERENCES companies (id),
+    INDEX idx_customer_addresses_customer (customer_id, address_type)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
