@@ -66,7 +66,8 @@ Base path: `/api/v1`. The live OpenAPI document is served at `/api/v1/api-docs` 
 | Quotations | `POST /quotations/calculate` | CREATE_QUOTATIONS or UPDATE_*_DRAFTS |
 | | `GET /quotations?q=&status=&customerId=&from=&to=&createdBy=` | VIEW_ALL / VIEW_OWN_QUOTATIONS |
 | | `POST /quotations` | CREATE_QUOTATIONS |
-| | `GET /quotations/{id}`, `GET /quotations/{id}/versions`, `GET /quotations/{id}/versions/{no}` | VIEW_ALL / VIEW_OWN |
+| | `GET /quotations/defaults?customerId=` | CREATE_QUOTATIONS |
+| | `GET /quotations/{id}`, `GET /quotations/{id}/versions/{no}`, `GET /quotations/{id}/history` | VIEW_ALL / VIEW_OWN |
 | | `PUT /quotations/{id}` (current draft) | UPDATE_OWN_DRAFTS / UPDATE_ALL_DRAFTS |
 | | `POST /quotations/{id}/submit`, `POST /quotations/{id}/issue`, `POST /quotations/{id}/revise` | see workflow |
 | | `POST /quotations/{id}/status` (SENT, VIEWED, ACCEPTED, REJECTED, CANCELLED) | ISSUE_QUOTATIONS or owner |

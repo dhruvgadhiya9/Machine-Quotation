@@ -9,6 +9,7 @@ import { Can, useAuth } from '../../auth/AuthContext'
 import { ErrorState, Loading, PageHeader, StatusTag } from '../../components/common'
 import { formatDateTime } from '../../utils/format'
 import { AddressForm } from './CustomerForm'
+import { CustomerQuotationsTab } from './CustomerQuotationsTab'
 
 export function CustomerDetailsPage() {
   const { id } = useParams()
@@ -121,6 +122,9 @@ export function CustomerDetailsPage() {
       ),
     },
   ]
+  if (can('VIEW_ALL_QUOTATIONS', 'VIEW_OWN_QUOTATIONS')) {
+    tabs.push({ key: 'quotations', label: 'Quotations', children: <CustomerQuotationsTab customerId={c.id} /> })
+  }
 
   return (
     <>
@@ -138,6 +142,9 @@ export function CustomerDetailsPage() {
               >
                 <Button danger={c.status === 'ACTIVE'}>{c.status === 'ACTIVE' ? 'Deactivate' : 'Activate'}</Button>
               </Popconfirm>
+            <Can perm="CREATE_QUOTATIONS">
+              <Button type="primary" disabled={c.status !== 'ACTIVE'} onClick={() => navigate(`/quotations/new?customerId=${c.id}`)}>New quotation</Button>
+            </Can>
             </Can>
           </>
         }

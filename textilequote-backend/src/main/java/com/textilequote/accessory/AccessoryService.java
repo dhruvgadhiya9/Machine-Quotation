@@ -86,7 +86,7 @@ public class AccessoryService {
         var result = repository.search(SecurityUtils.companyId(), q == null || q.isBlank() ? null : q.trim(), status,
                 machineId, PageRequests.of(page, size, sort, SORTABLE, "name"));
         Map<Long, StoredFile> files = files(result.getContent());
-        return PageResponse.of(result, a -> toResponse(a, files.get(a.getImageFileId())));
+        return PageResponse.of(result, a -> toResponse(a, a.getImageFileId() == null ? null : files.get(a.getImageFileId())));
     }
 
     @Transactional(readOnly = true)
