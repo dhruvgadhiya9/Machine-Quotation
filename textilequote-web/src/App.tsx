@@ -13,6 +13,10 @@ import { SettingsPage } from './pages/settings/SettingsPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
 import { CustomerEditPage, CustomersPage } from './pages/customers/CustomersPage'
 import { CustomerDetailsPage } from './pages/customers/CustomerDetailsPage'
+import { CategoriesPage } from './pages/catalogue/CategoriesPage'
+import { MachineEditPage, MachinesPage } from './pages/catalogue/MachinesPage'
+import { MachineDetailsPage } from './pages/catalogue/MachineDetailsPage'
+import { AccessoriesPage } from './pages/catalogue/AccessoriesPage'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -49,6 +53,12 @@ export default function App() {
         <Route path="customers/new" element={<RequirePerm perm={['CREATE_CUSTOMERS']}><CustomerEditPage /></RequirePerm>} />
         <Route path="customers/:id" element={<RequirePerm perm={['VIEW_CUSTOMERS']}><CustomerDetailsPage /></RequirePerm>} />
         <Route path="customers/:id/edit" element={<RequirePerm perm={['UPDATE_CUSTOMERS']}><CustomerEditPage /></RequirePerm>} />
+        <Route path="machines" element={<RequirePerm perm={['VIEW_MACHINES']}><MachinesPage /></RequirePerm>} />
+        <Route path="machines/new" element={<RequirePerm perm={['CREATE_MACHINES']}><MachineEditPage /></RequirePerm>} />
+        <Route path="machines/:id" element={<RequirePerm perm={['VIEW_MACHINES']}><MachineDetailsPage /></RequirePerm>} />
+        <Route path="machines/:id/edit" element={<RequirePerm perm={['UPDATE_MACHINES']}><MachineEditPage /></RequirePerm>} />
+        <Route path="categories" element={<RequirePerm perm={['VIEW_MACHINES']}><CategoriesPage /></RequirePerm>} />
+        <Route path="accessories" element={<RequirePerm perm={['VIEW_MACHINES']}><AccessoriesPage /></RequirePerm>} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<Result status="404" title="Page not found" />} />
       </Route>

@@ -13,3 +13,9 @@ export const optionalEmail = z.union([z.literal(''), z.email('Invalid email')]).
 export const passwordSchema = z
   .string()
   .regex(/^(?=.*[A-Za-z])(?=.*\d).{8,72}$/, 'At least 8 characters with letters and numbers')
+
+/** Money is kept as a decimal string end-to-end (never a JS float) and parsed by the server as BigDecimal. */
+export const moneySchema = z
+  .string()
+  .trim()
+  .regex(/^\d{1,13}(\.\d{1,2})?$/, 'Enter an amount with up to 2 decimals')
