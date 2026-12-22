@@ -53,3 +53,11 @@ then merged back into `develop`.
   document.
 - **Share links** expose only the stored PDF, never quotation data or an API; the token is 256-bit
   random and only its SHA-256 is stored.
+
+### Phase 8 decisions
+- **Reports use each quotation's current version** and the quotation date for periods; revisions
+  replace earlier figures rather than adding to them.
+- **"Quoted" means issued to the customer** (issued, sent, viewed, accepted, rejected, expired);
+  drafts, pending, approved-not-issued and cancelled quotations are counted but carry no value.
+- **No currency conversion.** Values are grouped per currency; the trend chart and top customers
+  use the primary currency (INR) only, as labelled.
