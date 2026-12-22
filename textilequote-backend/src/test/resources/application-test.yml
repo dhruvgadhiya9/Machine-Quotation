@@ -1,0 +1,9 @@
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-test-secret-0123
+  storage:
+    type: local
+    local-root: ${java.io.tmpdir}/textilequote-test-storage
+    signing-secret: test-storage-signing-secret-test-storage-signing
+  rate-limit:
+    auth-requests-per-minute: 10000

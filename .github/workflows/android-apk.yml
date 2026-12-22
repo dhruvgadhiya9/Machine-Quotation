@@ -1,0 +1,37 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [production]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: textilequote-mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: textilequote-mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm ci
+      - name: Build release APK
+        working-directory: textilequote-mobile/android
+        env:
+          TQ_UPLOAD_STORE_FILE: ${{ secrets.TQ_UPLOAD_STORE_FILE }}
+          TQ_UPLOAD_STORE_PASSWORD: ${{ secrets.TQ_UPLOAD_STORE_PASSWORD }}
+          TQ_UPLOAD_KEY_ALIAS: ${{ secrets.TQ_UPLOAD_KEY_ALIAS }}
+          TQ_UPLOAD_KEY_PASSWORD: ${{ secrets.TQ_UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: textilequote-release-apk
+          path: textilequote-mobile/android/app/build/outputs/apk/release/*.apk
