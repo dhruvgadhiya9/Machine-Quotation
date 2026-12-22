@@ -27,7 +27,8 @@ public class QuotationSnapshotBuilder {
         this.quotationMapper = quotationMapper;
         this.mapper = new ObjectMapper().registerModule(new JavaTimeModule())
                 .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
+                .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
+                .disable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
     }
 
     public record Snapshot(int schemaVersion, String quotationNumber, int versionNo, String status, Instant issuedAt,

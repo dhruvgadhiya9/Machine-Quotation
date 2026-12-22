@@ -40,3 +40,16 @@ then merged back into `develop`.
     company; the client hooks are documented, credentials must be provided before enabling.
 13. **Permissions in JWT** are re-loaded from the database on every request (user, role, session
     check), so revocation and permission changes take effect immediately.
+
+### Phase 7 decisions
+- **One PDF layout, three variants.** `templates/pdf/quotation.html` renders all three template codes;
+  the code switches the variant (standard / techno-commercial / export) and the company's template
+  settings switch sections (images, specifications, bank, HSN, accent colour, footer). This keeps
+  totals, tax and signature blocks identical across templates.
+- **PDF is produced inside the issue transaction.** If rendering or storage fails, the quotation is
+  not issued, so every issued version has exactly one stored PDF. A storage object written before a
+  rolled-back transaction may remain orphaned in the bucket; it is never referenced.
+- **Signature and seal images are left out of draft previews**, so a preview cannot pass as a signed
+  document.
+- **Share links** expose only the stored PDF, never quotation data or an API; the token is 256-bit
+  random and only its SHA-256 is stored.
