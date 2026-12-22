@@ -1,6 +1,6 @@
 # Implementation Status
 
-_Last updated: Phase 8._
+_Last updated: Phase 9._
 
 ## Completed
 - **Phase 1 — Foundation**: documentation set, repository structure, backend/web/mobile skeletons,
@@ -85,8 +85,17 @@ _Last updated: Phase 8._
   (UTF-8 BOM, formula-injection safe, audited). Audit history UI with user names, filters and
   CSV export.
 
+- **Phase 9 — Mobile (React Native 0.89, Android)**: keychain-stored session with token refresh and
+  configurable HTTPS server, dashboard, quotation list with filters, quotation detail with every
+  workflow action gated by server-computed permissions, builder with live server-side calculation
+  and per-line errors, approvals inbox, issued PDF open/share through expiring share links,
+  customers (list, details, call/email, create with duplicate check), machine catalogue with
+  specifications and camera/gallery photo upload, account and sign-out. Release APK built
+  (`textilequote-mobile/android/app/build/outputs/apk/release/app-release.apk`, minSdk 24,
+  targetSdk 37); release signing via TQ_UPLOAD_* variables, debug key fallback for test builds.
+
 ## In progress
-- Phase 9 — React Native mobile app and Android APK.
+- Phase 10 — End-to-end test, security hardening, deployment docs, final report.
 
 ## Pending
 - Phase 10 (see `DEVELOPMENT_ROADMAP.md`).
@@ -101,7 +110,8 @@ _Last updated: Phase 8._
 |---|---|---|
 | Backend | ✅ `mvnw verify` | ✅ 77 tests (unit + Testcontainers MySQL integration) |
 | Web | ✅ `npm run build` | ✅ 15 tests |
+| Mobile | ✅ `gradlew assembleRelease` (APK 42 MB) | ✅ 6 Jest tests, `tsc` and ESLint clean |
 | Mobile | ✅ release APK of scaffold builds | template test |
 
 ## Next task
-Phase 9: React Native app (auth, customers, catalogue, quotation workflow, PDFs) and release APK.
+Phase 10: end-to-end test, security review, deployment documentation, final report.
