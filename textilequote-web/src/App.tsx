@@ -20,6 +20,7 @@ import { AccessoriesPage } from './pages/catalogue/AccessoriesPage'
 import { QuotationsPage } from './pages/quotations/QuotationsPage'
 import { QuotationBuilderPage } from './pages/quotations/QuotationBuilderPage'
 import { QuotationDetailsPage } from './pages/quotations/QuotationDetailsPage'
+import { ApprovalsPage } from './pages/quotations/ApprovalsPage'
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -66,6 +67,7 @@ export default function App() {
         <Route path="quotations/new" element={<RequirePerm perm={['CREATE_QUOTATIONS']}><QuotationBuilderPage /></RequirePerm>} />
         <Route path="quotations/:id" element={<RequirePerm perm={['VIEW_ALL_QUOTATIONS', 'VIEW_OWN_QUOTATIONS', 'APPROVE_QUOTATIONS']}><QuotationDetailsPage /></RequirePerm>} />
         <Route path="quotations/:id/edit" element={<RequirePerm perm={['UPDATE_OWN_DRAFTS', 'UPDATE_ALL_DRAFTS']}><QuotationBuilderPage key="edit" /></RequirePerm>} />
+        <Route path="approvals" element={<RequirePerm perm={['APPROVE_QUOTATIONS']}><ApprovalsPage /></RequirePerm>} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<Result status="404" title="Page not found" />} />
       </Route>
