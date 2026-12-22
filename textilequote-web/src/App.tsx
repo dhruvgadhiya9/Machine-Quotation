@@ -1,27 +1,51 @@
-import { Routes, Route } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
-import axios from 'axios'
-import { Card, Result, Spin } from 'antd'
+import type { ReactNode } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Result } from 'antd'
+import { useAuth } from './auth/AuthContext'
+import { AppLayout } from './layout/AppLayout'
+import { Loading } from './components/common'
+import { LoginPage } from './pages/auth/LoginPage'
+import { RegisterPage } from './pages/auth/RegisterPage'
+import { ForgotPasswordPage, ResetPasswordPage } from './pages/auth/PasswordPages'
+import { DashboardPage } from './pages/dashboard/DashboardPage'
+import { EmployeesPage } from './pages/employees/EmployeesPage'
+import { SettingsPage } from './pages/settings/SettingsPage'
+import { ProfilePage } from './pages/profile/ProfilePage'
 
-function SystemStatus() {
-  const health = useQuery({
-    queryKey: ['health'],
-    queryFn: async () => (await axios.get<{ status: string }>('/actuator/health')).data,
-  })
-  if (health.isLoading) return <Spin />
-  return (
-    <Result
-      status={health.data?.status === 'UP' ? 'success' : 'warning'}
-      title="TextileQuote"
-      subTitle={health.data?.status === 'UP' ? 'API is reachable' : 'API is not reachable'}
-    />
-  )
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
+  const location = useLocation()
+  if (loading) return <Loading />
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  return <>{children}</>
+}
+
+function RequirePerm({ perm, children }: { perm: string[]; children: ReactNode }) {
+  const { can } = useAuth()
+  if (!can(...perm)) return <Result status="403" title="Access denied" subTitle="You do not have permission to open this page." />
+  return <>{children}</>
+}
+
+function PublicOnly({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth()
+  if (loading) return <Loading />
+  return user ? <Navigate to="/" replace /> : <>{children}</>
 }
 
 export default function App() {
   return (
     <Routes>
-      <Route path="*" element={<Card style={{ maxWidth: 480, margin: '80px auto' }}><SystemStatus /></Card>} />
+      <Route path="/login" element={<PublicOnly><LoginPage /></PublicOnly>} />
+      <Route path="/register" element={<PublicOnly><RegisterPage /></PublicOnly>} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
+        <Route index element={<DashboardPage />} />
+        <Route path="employees" element={<RequirePerm perm={['VIEW_USERS']}><EmployeesPage /></RequirePerm>} />
+        <Route path="settings" element={<RequirePerm perm={['VIEW_COMPANY']}><SettingsPage /></RequirePerm>} />
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="*" element={<Result status="404" title="Page not found" />} />
+      </Route>
     </Routes>
   )
 }
